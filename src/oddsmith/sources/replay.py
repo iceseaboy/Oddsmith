@@ -6,11 +6,11 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 import pandas as pd
-from oddsmith.contracts import Fixture, MatchContext, MatchResult
+from oddsmith.contracts import Fixture, MatchContext, MatchResult, FinishedMatch
 
 _OPEN = {"H": "B365H", "D": "B365D", "A": "B365A"}
 _CLOSE = {"H": "B365CH", "D": "B365CD", "A": "B365CA"}
-_REQUIRED = ["Date", "HomeTeam", "AwayTeam", "FTR",
+_REQUIRED = ["Date", "HomeTeam", "AwayTeam", "FTR", "FTHG", "FTAG",
              *_OPEN.values(), *_CLOSE.values()]
 
 
@@ -67,4 +67,12 @@ class ReplaySource:
             out.append(MatchResult(
                 match_id=mid, result=row["FTR"],
                 closing_odds={k: float(row[col]) for k, col in _CLOSE.items()}))
+        return out
+
+    def finished_matches(self) -> list[FinishedMatch]:
+        out = []
+        for _, row in self.df.iterrows():
+            out.append(FinishedMatch(
+                date=self._kickoff(row), home=row["HomeTeam"], away=row["AwayTeam"],
+                home_goals=int(row["FTHG"]), away_goals=int(row["FTAG"])))
         return out

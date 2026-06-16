@@ -37,3 +37,11 @@ def test_filter_by_match_ids():
     ids = ["E0-20230812-Arsenal-Chelsea"]
     assert len(_src().contexts(ids)) == 1
     assert len(_src().results(ids)) == 1
+
+
+def test_finished_matches_have_goals():
+    fms = _src().finished_matches()
+    assert len(fms) == 3
+    fm = next(f for f in fms if f.home == "Arsenal")
+    assert fm.home_goals == 2 and fm.away_goals == 1
+    assert fm.date.year == 2023
