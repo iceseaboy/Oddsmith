@@ -14,7 +14,7 @@ def render_advice(items: list[tuple[Fixture, Recommendation]]) -> str:
             f"- 开球: {ko}",
             f"- 建议: **{_PICK_LABEL[rec.pick]}({rec.pick})** @ {rec.advised_odds}",
             f"- 模型概率: {rec.model_prob:.3f} | 市场隐含: {rec.implied_prob:.3f} "
-            f"| edge: {rec.edge:+.3f}",
+            f"| edge: {rec.edge:+.3f} | EV: {rec.ev:+.3f}",
             f"- 注码: {rec.stake}u",
             "",
             "> 仅供研究参考，不构成投注建议。请遵守当地法律、理性投注。",

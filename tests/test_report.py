@@ -12,6 +12,7 @@ def test_render_advice_contains_match_and_pick():
     md = render_advice([(fx, rec)])
     assert "Arsenal" in md and "Chelsea" in md
     assert "H" in md and "2.0" in md
+    assert "EV" in md
 
 
 def test_render_performance_shows_metrics():
