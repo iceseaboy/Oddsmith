@@ -57,6 +57,8 @@ def advise(
     season: Optional[str] = typer.Option(None, "--season"),
     match: Optional[str] = typer.Option(None, "--match"),
     refresh_news: bool = typer.Option(False, "--refresh-news"),
+    min_ev: float = typer.Option(0.05, "--min-ev"),
+    min_history: int = typer.Option(4, "--min-history"),
     out: Path = typer.Option(Path("reports"), "--out"),
 ):
     if refresh_news:
@@ -65,8 +67,9 @@ def advise(
     src = _source(source, csv, league, season)
     ids = [match] if match else None
     contexts = enrich_news(src.contexts(ids))
-    probs = estimate(contexts)
-    recs = make_recommendations(contexts, probs)
+    history = src.finished_matches()
+    probs = estimate(contexts, history, min_history=min_history)
+    recs = make_recommendations(contexts, probs, min_ev=min_ev)
     for rec in recs:
         db.insert_recommendation(eng, rec)
     fx_by_id = {c.fixture.match_id: c.fixture for c in contexts}
