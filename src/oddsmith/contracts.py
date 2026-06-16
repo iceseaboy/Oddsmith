@@ -51,6 +51,7 @@ class Recommendation(BaseModel):
     model_prob: float
     implied_prob: float
     edge: float
+    ev: float = 0.0
     advised_odds: float
     stake: float
     status: Literal["open", "settled"] = "open"
@@ -72,3 +73,11 @@ class SettledBet(BaseModel):
     pnl: float
     clv: float
     clv_pct: float
+
+
+class FinishedMatch(BaseModel):
+    date: datetime
+    home: str
+    away: str
+    home_goals: int
+    away_goals: int

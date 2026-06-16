@@ -22,3 +22,18 @@ def test_context_requires_three_outcomes():
                 kickoff=None, status="scheduled")
     with pytest.raises(ValidationError):
         MatchContext(fixture=f, odds={"H": 2.0, "D": 3.0})  # 缺 A
+
+
+def test_finished_match():
+    from oddsmith.contracts import FinishedMatch
+    fm = FinishedMatch(date=datetime(2024, 1, 1), home="A", away="B",
+                       home_goals=2, away_goals=1)
+    assert fm.home_goals == 2
+
+
+def test_recommendation_ev_defaults_zero():
+    from oddsmith.contracts import Recommendation
+    r = Recommendation(match_id="m", created_at=datetime(2024, 1, 1), pick="H",
+                       model_prob=0.5, implied_prob=0.5, edge=0.0,
+                       advised_odds=2.0, stake=1.0)
+    assert r.ev == 0.0
