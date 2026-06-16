@@ -31,6 +31,7 @@ recommendations = Table(
     Column("advised_odds", Float, nullable=False),
     Column("stake", Float, nullable=False),
     Column("status", String, nullable=False),
+    Column("ev", Float),
     Column("closing_odds", Float),
     Column("result", String),
     Column("won", Integer),
@@ -77,7 +78,7 @@ def insert_recommendation(engine: Engine, rec: Recommendation) -> None:
             match_id=rec.match_id, created_at=rec.created_at, pick=rec.pick,
             model_prob=rec.model_prob, implied_prob=rec.implied_prob,
             edge=rec.edge, advised_odds=rec.advised_odds, stake=rec.stake,
-            status=rec.status))
+            status=rec.status, ev=rec.ev))
 
 
 def latest_open_recs(engine: Engine,
@@ -93,7 +94,8 @@ def latest_open_recs(engine: Engine,
             latest[m["match_id"]] = Recommendation(
                 match_id=m["match_id"], created_at=m["created_at"], pick=m["pick"],
                 model_prob=m["model_prob"], implied_prob=m["implied_prob"],
-                edge=m["edge"], advised_odds=m["advised_odds"], stake=m["stake"],
+                edge=m["edge"], ev=m["ev"] if m["ev"] is not None else 0.0,
+                advised_odds=m["advised_odds"], stake=m["stake"],
                 status=m["status"])
     return list(latest.values())
 

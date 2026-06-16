@@ -46,3 +46,13 @@ def test_mark_settled_updates_latest_open():
     assert db.latest_open_recs(e) == []          # 不再有 open
     settled = db.settled_bets(e)
     assert len(settled) == 1 and settled[0].won is True
+
+
+def test_recommendation_ev_roundtrip():
+    e = _engine()
+    r = Recommendation(match_id="m1", created_at=datetime(2024, 1, 1, 10),
+                       pick="H", model_prob=0.6, implied_prob=0.5, edge=0.1,
+                       ev=0.3, advised_odds=2.2, stake=1.0)
+    db.insert_recommendation(e, r)
+    [back] = db.latest_open_recs(e)
+    assert back.ev == 0.3
