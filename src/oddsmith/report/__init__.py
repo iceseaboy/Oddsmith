@@ -32,5 +32,5 @@ def render_performance(agg: dict) -> str:
         f"- 总盈亏: {agg['total_pnl']:+.2f}u | ROI: {agg['roi']:+.2%}",
         f"- 平均 CLV: {agg['mean_clv']:+.4f} | 平均 CLV%: {agg['mean_clv_pct']:+.2%}",
         "",
-        "> CLV 是验证模型 edge 的第一性指标；占位模型下应≈0。",
+        "> CLV 是验证模型 edge 的第一性指标：系统性为正才说明模型跑赢收盘线。",
     ])
