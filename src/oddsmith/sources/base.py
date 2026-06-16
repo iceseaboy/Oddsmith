@@ -1,0 +1,9 @@
+from __future__ import annotations
+from typing import Protocol
+from oddsmith.contracts import Fixture, MatchContext, MatchResult
+
+
+class Source(Protocol):
+    def fixtures(self) -> list[Fixture]: ...
+    def contexts(self, match_ids: list[str] | None = None) -> list[MatchContext]: ...
+    def results(self, match_ids: list[str] | None = None) -> list[MatchResult]: ...
